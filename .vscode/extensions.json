@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "shopify.ruby-lsp",
+    "sissel.shopify-liquid",
+    "redhat.vscode-yaml"
+  ]
+}

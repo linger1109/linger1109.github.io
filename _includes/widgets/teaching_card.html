@@ -1,0 +1,21 @@
+<div class="my-3 bg-white shadow-sm rounded-xl">
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-chalkboard-teacher"></i> Teaching</h6>
+    <div class="px-3 pb-1 small">
+        {% for item in site.data.profile.teaching %}
+        <div class="py-2 {% if not_first -%}border-top border-gray{%- endif %}">
+            {% assign not_first = true %}
+            <div class="d-flex">
+                {% if item.url %}
+                <div><a target="_blank" href="{{ item.url }}">{{ item.name }}</a></div>
+                {% else %}
+                <div>{{ item.name }}</div>
+                {% endif %}
+                <div class="ml-auto mt-auto text-muted no-break"><i>{{ item.date }}</i></div>
+            </div>
+            {% if item.description %}
+            <div class="text-muted">{{ item.description }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>

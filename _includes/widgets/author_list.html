@@ -1,0 +1,68 @@
+{%- assign authors = include.authors -%}
+{%- assign has_eq_contrib = false -%}
+{%- assign has_corresponding = false -%}
+
+{%- for _key in authors -%}
+    {%- assign last_char = _key | slice: -1, 1%}
+    {%- assign last_2chars = _key | slice: -2, 2%}
+    {%- if last_2chars == "*#" or last_2chars == "#*" -%}
+        {%- assign key = _key | replace: "#*", "" | replace: "*#", "" -%}
+        {%- assign mark = "*<sup>#</sup>" -%}
+        {%- assign has_eq_contrib = true -%}
+        {%- assign has_corresponding = true -%}
+    {%- elsif last_char == "*" -%}
+        {%- assign key = _key | split: "*" | first -%}
+        {%- assign mark = "*" -%}
+        {%- assign has_eq_contrib = true -%}
+    {%- elsif last_char == "#" -%}
+        {%- assign key = _key | split: "#" | first -%}
+        {%- assign mark = '<sup>#</sup>' -%}
+        {%- assign has_corresponding = true -%}
+    {%- else -%}
+        {%- assign key = _key -%}
+        {%- assign mark = "" -%}
+    {%- endif -%}
+
+    {%- assign info = site.data.authors[key] -%}
+
+    {%- if info['name'] -%}
+        {%- assign name = info['name'] -%}
+    {%- else -%}
+        {%- assign name = key -%}
+    {%- endif -%}
+
+    {%- comment -%} The `bold` author used to render in bold:
+    {%- if info['bold'] == true -%}
+        {%- assign display_name = name | append: mark | prepend: "<strong>" | append: "</strong>" -%}
+    {%- else -%}
+        {%- assign display_name = name | append: mark -%}
+    {%- endif -%}
+    Now they are underlined in the normal text color and the other authors are muted
+    (see the author classes in global.css). {%- endcomment -%}
+    {%- assign display_name = name | append: mark -%}
+    {%- if info['bold'] == true -%}
+        {%- assign author_class = "author-self" -%}
+    {%- else -%}
+        {%- assign author_class = "author-muted" -%}
+    {%- endif -%}
+
+    {%- if info['url'] -%}
+        <a class="{{ author_class }}" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>
+    {%- else -%}
+        <span class="{{ author_class }}">{{ display_name }}</span>
+    {%- endif -%}
+    {%- if forloop.index < authors.size -%}<span class="author-muted">, </span>{% endif -%}
+
+{%- endfor -%}
+
+{%- if has_eq_contrib or has_corresponding %}
+<mark>(
+    {%- if has_eq_contrib -%}
+        * <i> equal contribution</i>
+    {%- endif -%}
+    {%- if has_corresponding -%}
+        {%- if has_eq_contrib -%}, {% endif -%}
+        <sup>#</sup> <i> corresponding author</i>
+    {%- endif -%}
+)</mark>
+{%- endif -%}

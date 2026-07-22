@@ -1,0 +1,24 @@
+<!-- Search snippet and link-preview (Open Graph) tags, values in _data/profile.yml -->
+<meta name="description" content="{{ site.data.profile.meta_description }}">
+<meta property="og:title" content="{{ site.data.profile.site_title }}">
+<meta property="og:description" content="{{ site.data.profile.meta_description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+
+<!-- Structured data: connects this site to your other profiles for name searches -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.data.profile.primary_name }}",
+    "url": "{{ site.url }}",
+    "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "{{ site.data.profile.affiliation }}"
+    },
+    "sameAs": [
+        "https://github.com/{{ site.data.profile.github }}",
+        "https://www.linkedin.com/in/{{ site.data.profile.linkedin }}"
+    ]
+}
+</script>
